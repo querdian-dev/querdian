@@ -11,13 +11,17 @@
 set -euo pipefail
 
 repo=grafana/tempo
-tag="${1:-$(curl -fsSL "https://api.github.com/repos/$repo/releases/latest" | jq -r .tag_name)}"
+# Unauthenticated api.github.com calls share a 60/hour limit per runner IP and can fail with a 403.
+# Set GH_TOKEN (in CI: github.token) to send it as a bearer token; without it the calls stay anonymous.
+gh_api() { curl -fsSL ${GH_TOKEN:+-H "Authorization: Bearer $GH_TOKEN"} "$@"; }
+
+tag="${1:-$(gh_api "https://api.github.com/repos/$repo/releases/latest" | jq -r .tag_name)}"
 dest="${2:-$(cd "$(dirname "$0")/.." && pwd)/internal/tempopb}"
 module="github.com/querdian-dev/querdian/internal/tempopb"
 raw="https://raw.githubusercontent.com/$repo/$tag/pkg/tempopb"
 
 [ -n "$tag" ] && [ "$tag" != null ] || { echo "no tag" >&2; exit 1; }
-commit=$(curl -fsSL "https://api.github.com/repos/$repo/commits/$tag" | jq -r .sha)
+commit=$(gh_api "https://api.github.com/repos/$repo/commits/$tag" | jq -r .sha)
 
 mkdir -p "$dest"
 curl -fsSL "$raw/LICENSE_APACHE2" -o "$dest/LICENSE_APACHE2"
