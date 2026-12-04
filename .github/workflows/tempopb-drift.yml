@@ -23,6 +23,8 @@ jobs:
           persist-credentials: false
       - name: Compare with the latest Tempo release
         id: diff
+        env:
+          GH_TOKEN: ${{ github.token }} # authenticated api.github.com calls avoid the anonymous rate limit
         run: |
           set -euo pipefail
           tmp=$(mktemp -d)
