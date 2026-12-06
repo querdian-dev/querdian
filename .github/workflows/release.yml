@@ -71,7 +71,7 @@ jobs:
         id: goreleaser
         with:
           distribution: goreleaser
-          version: v2.20.4
+          version: v2.20.5
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
