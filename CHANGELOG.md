@@ -125,8 +125,11 @@ Details and the known limitations are in [docs/limitations.md](docs/limitations.
 
 ### Security
 
-* **Go 1.27.4.** Affects 0.1.2 and earlier. The binary and the images are built with Go 1.27.4,
-  which fixes the `net/http` vulnerability GO-2026-6859 of Go 1.27.3.
+* **Go 1.27.5 and `golang.org/x/net` v0.64.0.** Affects 0.1.2 and earlier. The binary and the images
+  are built with Go 1.27.5. Go 1.27.5 fixes GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049,
+  GO-2026-7051 and GO-2026-7052 in `net/http`, `net/http/httputil`, `mime/multipart` and
+  `encoding/json`. `golang.org/x/net` v0.64.0 fixes GO-2026-7051 and GO-2026-7052 in that module.
+  Go 1.27.4 fixed the `net/http` vulnerability GO-2026-6859 of Go 1.27.3.
 * **LogQL templates could print denied and redacted labels**. Affects 0.1.2 and earlier.
   The check of `line_format` and `label_format` templates was a text scan, and some templates could
   pass it and print all labels, including labels in `labels.deny` and `labels.redact`. Querdian now
