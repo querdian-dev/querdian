@@ -23,7 +23,7 @@ import (
 )
 
 // Pinned upstream image (the T0.5 research used Tempo 2.9.0).
-const tempoImage = "docker.io/grafana/tempo:3.1.1"
+const tempoImage = "docker.io/grafana/tempo:3.1.2"
 
 // tempoConfig is a monolithic Tempo 3 (no Kafka) with multitenancy, local storage and OTLP/HTTP ingest.
 // The live-store serves recent data, TraceQL metrics included; short idle periods make traces searchable

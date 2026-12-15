@@ -59,7 +59,7 @@ spec:
       securityContext: {fsGroup: 10001}
       containers:
         - name: tempo
-          image: docker.io/grafana/tempo:3.1.1
+          image: docker.io/grafana/tempo:3.1.2
           args: [-config.file=/etc/tempo/tempo.yaml]
           # The 24 h history makes searches and compaction touch more data; keep the Go heap
           # below the container limit so that the GC works before the kernel's OOM killer does.
