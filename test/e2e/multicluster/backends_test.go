@@ -30,7 +30,7 @@ import (
 const (
 	promImage  = "docker.io/prom/prometheus:v3.16.0"
 	lokiImage  = "docker.io/grafana/loki:3.7.11"
-	tempoImage = "docker.io/grafana/tempo:3.1.1"
+	tempoImage = "docker.io/grafana/tempo:3.1.2"
 )
 
 const (
